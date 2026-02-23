@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% block title %}Season-wise Crops{% endblock %}
+
+{% block content %}
+<h2 class="text-center mt-4 mb-4">Season-wise Crops in India</h2>
+
+<div class="row justify-content-center">
+  {% for crop in crops %}
+  <div class="col-md-4 mb-4">
+    <div class="card h-100 shadow-sm border-0">
+      <div class="card-body text-center">
+        <h4 class="card-title">{{ crop.name }} Season</h4>
+        <p class="card-text">{{ crop.description }}</p>
+        <h5>Months:</h5>
+        <p>{{ crop.months }}</p>
+        <h5>Examples of Crops:</h5>
+        <p>{{ crop.examples }}</p>
+        <ul class="text-start">
+          {% for tip in crop.tips %}
+            <li>{{ tip }}</li>
+          {% endfor %}
+        </ul>
+      </div>
+    </div>
+  </div>
+  {% endfor %}
+</div>
+{% endblock %}

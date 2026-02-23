@@ -1,0 +1,165 @@
+{% extends "base.html" %}
+{% block title %}Fertilizer Recommendation{% endblock %}
+
+{% block content %}
+<div class="container mt-5">
+  <div class="card shadow-lg p-4 rounded-4">
+    <h3 class="mb-4 text-center text-success fw-bold">
+      🌾 Fertilizer Recommendation
+    </h3>
+
+    <form method="post">
+      {% csrf_token %}
+      <div class="row">
+
+        <!-- DROPDOWN FIELDS -->
+
+        <div class="col-md-6 mb-3">
+          <label>Soil Type</label>
+          <select name="Soil_Type" class="form-control" required>
+            {% for soil in soil_types %}
+              <option value="{{ soil }}">{{ soil }}</option>
+            {% endfor %}
+          </select>
+        </div>
+
+        <div class="col-md-6 mb-3">
+          <label>Crop Type</label>
+          <select name="Crop_Type" class="form-control" required>
+            {% for crop in crop_types %}
+              <option value="{{ crop }}">{{ crop }}</option>
+            {% endfor %}
+          </select>
+        </div>
+
+        <div class="col-md-6 mb-3">
+          <label>Crop Growth Stage</label>
+          <select name="Crop_Growth_Stage" class="form-control" required>
+            {% for stage in growth_stages %}
+              <option value="{{ stage }}">{{ stage }}</option>
+            {% endfor %}
+          </select>
+        </div>
+
+        <div class="col-md-6 mb-3">
+          <label>Season</label>
+          <select name="Season" class="form-control" required>
+            {% for season in seasons %}
+              <option value="{{ season }}">{{ season }}</option>
+            {% endfor %}
+          </select>
+        </div>
+
+        <div class="col-md-6 mb-3">
+          <label>Irrigation Type</label>
+          <select name="Irrigation_Type" class="form-control" required>
+            {% for irrigation in irrigations %}
+              <option value="{{ irrigation }}">{{ irrigation }}</option>
+            {% endfor %}
+          </select>
+        </div>
+
+        <div class="col-md-6 mb-3">
+          <label>Previous Crop</label>
+          <select name="Previous_Crop" class="form-control" required>
+            {% for prev in previous_crops %}
+              <option value="{{ prev }}">{{ prev }}</option>
+            {% endfor %}
+          </select>
+        </div>
+
+        <div class="col-md-6 mb-3">
+          <label>Region</label>
+          <select name="Region" class="form-control" required>
+            {% for region in regions %}
+              <option value="{{ region }}">{{ region }}</option>
+            {% endfor %}
+          </select>
+        </div>
+
+        <!-- NUMERIC FIELDS WITH VALIDATION -->
+
+        <div class="col-md-6 mb-3">
+          <label>Soil pH (4 – 9)</label>
+          <input type="number" step="0.1" min="4" max="9"
+                 name="Soil_pH" class="form-control" required>
+        </div>
+
+        <div class="col-md-6 mb-3">
+          <label>Soil Moisture (0 – 100%)</label>
+          <input type="number" min="0" max="100"
+                 name="Soil_Moisture" class="form-control" required>
+        </div>
+
+        <div class="col-md-6 mb-3">
+          <label>Organic Carbon (0 – 5)</label>
+          <input type="number" step="0.01" min="0" max="5"
+                 name="Organic_Carbon" class="form-control" required>
+        </div>
+
+        <div class="col-md-6 mb-3">
+          <label>Electrical Conductivity (0 – 4)</label>
+          <input type="number" step="0.01" min="0" max="4"
+                 name="Electrical_Conductivity" class="form-control" required>
+        </div>
+
+        <div class="col-md-4 mb-3">
+          <label>Nitrogen Level (0 – 200)</label>
+          <input type="number" min="0" max="200"
+                 name="Nitrogen_Level" class="form-control" required>
+        </div>
+
+        <div class="col-md-4 mb-3">
+          <label>Phosphorus Level (0 – 200)</label>
+          <input type="number" min="0" max="200"
+                 name="Phosphorus_Level" class="form-control" required>
+        </div>
+
+        <div class="col-md-4 mb-3">
+          <label>Potassium Level (0 – 200)</label>
+          <input type="number" min="0" max="200"
+                 name="Potassium_Level" class="form-control" required>
+        </div>
+
+        <div class="col-md-4 mb-3">
+          <label>Temperature (0 – 50°C)</label>
+          <input type="number" min="0" max="50"
+                 name="Temperature" class="form-control" required>
+        </div>
+
+        <div class="col-md-4 mb-3">
+          <label>Humidity (0 – 100%)</label>
+          <input type="number" min="0" max="100"
+                 name="Humidity" class="form-control" required>
+        </div>
+
+        <div class="col-md-4 mb-3">
+          <label>Rainfall (0 – 5000 mm)</label>
+          <input type="number" min="0" max="5000"
+                 name="Rainfall" class="form-control" required>
+        </div>
+
+        <div class="col-md-6 mb-3">
+          <label>Fertilizer Used Last Season (0 – 500)</label>
+          <input type="number" min="0" max="500"
+                 name="Fertilizer_Used_Last_Season" class="form-control" required>
+        </div>
+
+        <div class="col-md-6 mb-3">
+          <label>Yield Last Season (0 – 20)</label>
+          <input type="number" step="0.1" min="0" max="20"
+                 name="Yield_Last_Season" class="form-control" required>
+        </div>
+
+      </div>
+
+      <div class="d-grid mt-3">
+        <button type="submit" class="btn btn-success btn-lg fw-semibold">
+          Get Recommendation
+        </button>
+      </div>
+
+    </form>
+  </div>
+</div>
+{% endblock %}

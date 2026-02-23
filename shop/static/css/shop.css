@@ -1,0 +1,86 @@
+/* 🌿 General page styling */
+body {
+  background-color: #f8f9fa;
+  font-family: 'Poppins', sans-serif;
+}
+
+/* 🧩 Product grid spacing */
+#productGrid {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 25px;
+}
+
+/* 🛍 Product Card */
+.product-card {
+  width: 230px; /* 👈 controls card size */
+  border-radius: 15px;
+  overflow: hidden;
+  background-color: #fff;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+  text-align: center;
+}
+
+.product-card:hover {
+  transform: translateY(-5px) scale(1.03);
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+}
+
+/* 🖼 Product Image */
+.product-card img {
+  width: 100%;
+  height: 160px; /* 👈 smaller image height */
+  object-fit: contain;
+  background-color: #f7f7f7;
+  padding: 10px;
+}
+
+/* 📝 Product Info */
+.product-card .card-body {
+  padding: 12px;
+}
+
+.product-card .card-title {
+  font-size: 1rem;
+  font-weight: 600;
+  color: #333;
+  margin-bottom: 5px;
+}
+
+.product-card .card-text {
+  color: #6c757d;
+  font-size: 0.9rem;
+  margin-bottom: 8px;
+}
+
+/* 💚 Add to Cart Button */
+.add-cart-btn {
+  background-color: #28a745;
+  color: white;
+  border: none;
+  padding: 6px 14px;
+  border-radius: 25px;
+  font-size: 0.85rem;
+  font-weight: 500;
+  transition: background-color 0.25s ease, transform 0.2s ease;
+}
+
+.add-cart-btn:hover {
+  background-color: #218838;
+  transform: scale(1.07);
+}
+
+/* 🔍 Search box styling */
+#searchInput {
+  border-radius: 25px;
+  padding: 10px 15px;
+  border: 1px solid #ccc;
+  transition: all 0.2s ease;
+}
+
+#searchInput:focus {
+  border-color: #28a745;
+  box-shadow: 0 0 6px rgba(40, 167, 69, 0.3);
+}

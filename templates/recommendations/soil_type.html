@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% block title %}Soil Types & Crops{% endblock %}
+
+{% block content %}
+<h2 class="text-center mt-4 mb-4">Soil Types & Suitable Crops in India</h2>
+
+<div class="row justify-content-center">
+  {% for soil in soils %}
+  <div class="col-md-4 mb-4">
+    <div class="card h-100 shadow-sm border-0">
+      <div class="card-body text-center">
+        <h4 class="card-title">{{ soil.type }} Soil</h4>
+        <p class="card-text">{{ soil.description }}</p>
+        <h5>Suitable Crops:</h5>
+        <p>{{ soil.crops }}</p>
+        <ul class="text-start">
+          {% for tip in soil.tips %}
+            <li>{{ tip }}</li>
+          {% endfor %}
+        </ul>
+      </div>
+    </div>
+  </div>
+  {% endfor %}
+</div>
+{% endblock %}

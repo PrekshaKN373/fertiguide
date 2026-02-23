@@ -1,0 +1,75 @@
+{% extends "base.html" %}
+{% load static %}
+{% block title %}FertiGuide — Your Farming Companion{% endblock %}
+
+{% block content %}
+<!-- Hero Slideshow -->
+<div class="hero-section">
+  <div class="slideshow-container">
+    <img src="{% static 'images/farm1.jpeg' %}" class="slide active" alt="Farming Field">
+    <img src="{% static 'images/farm2.jpeg' %}" class="slide" alt="Crop Growth">
+    <img src="{% static 'images/farm3.jpeg' %}" class="slide" alt="Harvest">
+    <img src="{% static 'images/farm4.jpeg' %}" class="slide" alt="Green Fields">
+    <img src="{% static 'images/farm5.jpeg' %}" class="slide" alt="Farmer Working">
+    
+    <div class="hero-text">
+      <h1>Your Farming Companion 🌾</h1>
+      <p>Smart fertilizer recommendations for a sustainable future.</p>
+      <a href="{% url 'recommendation' %}" class="btn btn-success btn-lg">Get Recommendation</a>
+      
+    </div>
+  </div>
+</div>
+
+
+<!-- About Section -->
+<section class="about-section mt-5 text-center">
+  <h2>About FertiGuide</h2>
+  <p class="lead mt-3">
+    FertiGuide helps farmers optimize crop yields through data-driven fertilizer suggestions.
+    Our intelligent system considers soil health, crop type, and environmental conditions
+    to support sustainable and profitable farming.
+  </p>
+</section>
+<!-- See More Details Section -->
+<section class="see-more-details mt-5 text-center">
+  <h2>See More Details</h2>
+  <div class="d-flex justify-content-center flex-wrap gap-4 mt-4">
+    <!-- Season-wise -->
+    <a href="{% url 'season_wise' %}" class="detail-option text-decoration-none text-dark">
+      <img src="{% static 'images/season.jpeg' %}" alt="Season Wise" class="option-img mb-2">
+      <p>Season Wise</p>
+    </a>
+
+    <!-- Soil type -->
+
+      <img src="{% static 'images/soil.jpeg' %}" alt="Soil Type" class="option-img mb-2">
+      <p>Soil Type</p>
+    </a>
+  </div>
+</section>
+
+<!-- Testimonials Section -->
+<section class="testimonials-section mt-5 mb-5 text-center">
+
+  <h2>What Farmers Say</h2>
+  <div class="container">
+    <div class="d-flex justify-content-center flex-wrap gap-4 mt-4">
+      {% for testimonial in testimonials %}
+        <div class="card p-3 shadow-sm text-center" style="width: 280px;">
+          {% if testimonial.image %}
+            <img src="{{ testimonial.image.url }}" class="rounded-circle mb-3 mx-auto d-block" style="width:80px; height:80px; object-fit:cover;" alt="{{ testimonial.name }}">
+          {% endif %}
+          <h5 class="fw-bold">{{ testimonial.name }}</h5>
+          {% if testimonial.role %}
+            <p class="text-muted">{{ testimonial.role }}</p>
+          {% endif %}
+          <p class="small">{{ testimonial.feedback }}</p>
+        </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+
+{% endblock %}

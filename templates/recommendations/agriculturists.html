@@ -1,0 +1,88 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block title %}Agriculturists{% endblock %}
+
+{% block content %}
+<div class="container my-5">
+
+  <!-- Page Heading -->
+  <h2 class="text-center text-success mb-5 fw-bold">👩‍🌾 Meet Our Agriculturists</h2>
+
+  <!-- Agriculturists Grid -->
+  <div class="row g-4">
+    {% for agri in agriculturists %}
+    <div class="col-md-4">
+      <div class="card border-0 shadow-sm h-100 text-center p-3 hover-shadow">
+        <img src="{% if agri.photo %}{{ agri.photo.url }}{% else %}https://via.placeholder.com/150.png?text=Agri{% endif %}"
+             class="rounded-circle mb-3 mx-auto border border-success"
+             style="width:100px;height:100px;object-fit:cover;"
+             alt="{{ agri.name }}">
+        <h5 class="text-success fw-bold">{{ agri.name }}</h5>
+        <p class="mb-1"><strong>Specialization:</strong> {{ agri.specialization }}</p>
+        <p class="mb-1"><strong>Experience:</strong> {{ agri.experience }} years</p>
+        <p class="text-muted small">{{ agri.description }}</p>
+      </div>
+    </div>
+    {% empty %}
+    <p class="text-center text-muted">No agriculturists enrolled yet.</p>
+    {% endfor %}
+  </div>
+
+  <!-- Divider -->
+  <hr class="my-5">
+
+  <!-- Enrolment Form -->
+  <div class="card border-0 shadow p-5 bg-light">
+    <h4 class="text-center text-success fw-bold mb-4">📝 Enrol as an Agriculturist</h4>
+    <form method="post" enctype="multipart/form-data" class="row g-4">
+      {% csrf_token %}
+      <div class="col-md-6">
+        {{ form.name.label_tag }}
+        {{ form.name }}
+      </div>
+      <div class="col-md-6">
+        {{ form.specialization.label_tag }}
+        {{ form.specialization }}
+      </div>
+      <div class="col-md-6">
+        {{ form.experience.label_tag }}
+        {{ form.experience }}
+      </div>
+      <div class="col-md-6">
+        {{ form.contact.label_tag }}
+        {{ form.contact }}
+      </div>
+      <div class="col-12">
+        {{ form.description.label_tag }}
+        {{ form.description }}
+      </div>
+      <div class="col-12">
+        {{ form.photo.label_tag }}
+        {{ form.photo }}
+      </div>
+      <div class="col-12 text-center">
+        <button type="submit" class="btn btn-success btn-lg mt-3 px-5">Submit</button>
+      </div>
+    </form>
+  </div>
+
+</div>
+
+<!-- Optional Custom CSS -->
+<style>
+  .hover-shadow:hover {
+    transform: translateY(-5px);
+    transition: all 0.3s ease;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.15) !important;
+  }
+
+  .rounded-circle {
+    width: 110px;
+    height: 110px;
+    object-fit: cover;
+    border: 3px solid #28a745;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+  }
+</style>
+
+{% endblock %}

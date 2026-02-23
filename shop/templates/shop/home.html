@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="container text-center py-5">
+  <h2>🛒 Welcome to the Shop</h2>
+  <p class="lead text-muted">Choose a category below to start shopping.</p>
+  <div class="d-flex justify-content-center gap-3 mt-4">
+    <a href="{% url 'shop:category_products' 'seeds' %}" class="btn btn-outline-success">Seeds</a>
+    <a href="{% url 'shop:category_products' 'pesticides' %}" class="btn btn-outline-success">Pesticides</a>
+    <a href="{% url 'shop:category_products' 'fertilizers' %}" class="btn btn-outline-success">Fertilizers</a>
+  </div>
+</div>
+{% endblock %}

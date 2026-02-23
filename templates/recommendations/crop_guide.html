@@ -1,0 +1,68 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Crop Guide{% endblock %}
+
+{% block content %}
+<h2 class="text-center my-4">Crop Guide</h2>
+
+<!-- Sections by crop type -->
+{% for type in crop_types %}
+    <h3 class="mt-4">{{ type }}s</h3>
+    <div class="row justify-content-center">
+
+        {% for crop in crops %}
+            {% if crop.type == type %}
+            <div class="col-6 col-md-3 col-lg-2 text-center mb-4">
+                <div class="detail-option" data-bs-toggle="modal" data-bs-target="#cropModal{{ forloop.parentloop.counter }}{{ forloop.counter }}">
+                    <img src="{{ MEDIA_URL }}{{ crop.image }}" class="option-img" alt="{{ crop.name }}" 
+                        style="width:140px; height:140px; border-radius:50%; object-fit:cover; margin:0 auto;">
+                </div>
+                <p class="mt-2" style="font-weight:600; color:#2E7D32;">{{ crop.name }}</p>
+            </div>
+
+            <!-- Modal -->
+            <div class="modal fade" id="cropModal{{ forloop.parentloop.counter }}{{ forloop.counter }}" tabindex="-1" aria-hidden="true">
+                <div class="modal-dialog modal-lg modal-dialog-centered">
+                    <div class="modal-content">
+                        <div class="modal-header">
+                            <h5 class="modal-title">{{ crop.name }}</h5>
+                            <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                        </div>
+                        <div class="modal-body text-center">
+                            <!-- Smaller Crop Image -->
+                            <img src="{{ MEDIA_URL }}{{ crop.image }}" class="img-fluid w-50 mb-3 mx-auto d-block">
+
+                            <!-- Crop Details -->
+                            <p class="text-start"><strong>Description:</strong> {{ crop.description }}</p>
+                            <p class="text-start"><strong>Soil:</strong> {{ crop.soil }}</p>
+                            <p class="text-start"><strong>Season:</strong> {{ crop.season }}</p>
+
+                            {% if crop.tips %}
+                            <p class="text-start"><strong>Tips:</strong></p>
+                            <ul class="text-start">
+                                {% for tip in crop.tips %}
+                                <li>{{ tip }}</li>
+                                {% endfor %}
+                            </ul>
+                            {% endif %}
+
+                            {% if crop.fertilizers %}
+                            <p class="text-start"><strong>Fertilizer Recommendations:</strong></p>
+                            <ul class="text-start">
+                                {% for fert in crop.fertilizers %}
+                                <li>{{ fert.name }} - {{ fert.dosage }}</li>
+                                {% endfor %}
+                            </ul>
+                            {% endif %}
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            {% endif %}
+        {% endfor %}
+    </div>
+{% endfor %}
+
+{% endblock %}

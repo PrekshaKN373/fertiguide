@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{% block title %}Government Schemes{% endblock %}
+
+{% block content %}
+<div class="container mt-5">
+  <div class="card p-4 shadow rounded-4">
+    <h3 class="text-success text-center mb-4">
+      🌱 Latest Government Schemes (Central + Karnataka)
+    </h3>
+
+    {% if schemes %}
+      <ul class="list-group">
+        {% for scheme in schemes %}
+          <li class="list-group-item">
+            <strong>{{ scheme.title }}</strong>
+            <span class="badge bg-info text-dark ms-2">
+              {{ scheme.source }}
+            </span>
+            <br>
+            <a href="{{ scheme.link }}" target="_blank">
+              View Official Details →
+            </a>
+          </li>
+        {% endfor %}
+      </ul>
+    {% else %}
+      <p>No schemes available currently.</p>
+    {% endif %}
+
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,154 @@
+fertiprek/
+- manage.py
+- db.sqlite3
+- .gitignore
+- requirements.txt
+- fertilizer_app/
+  - __init__.py
+  - asgi.py
+  - settings.py
+  - urls.py
+  - wsgi.py
+  - __pycache__/
+- accounts/
+  - __init__.py
+  - admin.py
+  - apps.py
+  - forms.py
+  - models.py
+  - tests.py
+  - urls.py
+  - views.py
+  - migrations/
+  - __pycache__/
+- recommendations/
+  - __init__.py
+  - admin.py
+  - apps.py
+  - crop_details.py
+  - forms.py
+  - models.py
+  - tests.py
+  - urls.py
+  - views.py
+  - migrations/
+  - __pycache__/
+- shop/
+  - __init__.py
+  - admin.py
+  - apps.py
+  - models.py
+  - views.py
+  - urls.py
+  - tests.py
+  - migrations/
+  - templates/
+    - shop/
+      - cart.html
+      - category.html
+      - checkout.html
+      - home.html
+      - payment.html
+      - purchase.html
+      - request_sent.html
+      - search_result.html
+      - success.html
+  - static/
+    - css/
+      - shop.css
+- static/
+  - css/
+    - style.css
+  - images/
+    - shop/
+      - fertilizers/
+      - pesticides/
+      - seeds/
+    - soil.jpeg
+    - season.jpeg
+    - login.jpeg
+    - sign_up.jpeg
+    - farm1.jpeg
+    - farm2.jpeg
+    - farm3.jpeg
+    - farm4.jpeg
+    - farm5.jpeg
+- templates/
+  - base.html
+  - accounts/
+    - login.html
+    - signup.html
+  - recommendations/
+    - agriculturists.html
+    - crop_guide.html
+    - home.html
+    - recommendation.html
+    - recommendation_result.html
+    - season_wise.html
+    - soil_type.html
+    - weather.html
+- media/
+  - agriculturists/
+    - WhatsApp_Image_2025-10-21_at_6.19.40_PM_1.jpeg
+    - WhatsApp_Image_2025-10-21_at_6.19.40_PM_2.jpeg
+    - WhatsApp_Image_2025-10-21_at_6.19.41_PM.jpeg
+    - WhatsApp_Image_2025-10-21_at_6.19.40_PM.jpeg
+  - crops/
+    - flowers/
+      - rose.jpeg
+      - jasmine.jpeg
+      - hibiscus.jpeg
+      - sunflower.jpeg
+      - tulips.jpeg
+    - fruits/
+      - apple.jpeg
+      - banana.jpeg
+      - grapes.jpeg
+      - mango.jpeg
+    - vegetables/
+      - carrot.jpeg
+      - califlower.jpeg
+      - beeroot.jpeg
+      - ladiesfinger.jpeg
+      - onion.jpeg
+  - shop/
+    - 2025/
+      - 10/
+        - WhatsApp_Image_2025-10-22_at_8.58.05_AM.jpeg
+        - ugarti_fHRDCwi.jpeg
+        - ugarti.jpeg
+        - urate.jpeg
+        - sritbrised.jpeg
+        - spinachseeds.jpeg
+        - solihumic_sRdhETs.jpeg
+        - solihumic.jpeg
+        - prideagro.jpeg
+        - npk.jpeg
+        - naturalstart.jpeg
+        - miticide_6qleysl.jpeg
+        - miticide.jpeg
+        - khumic_8Su6Nep.jpeg
+        - khumic.jpeg
+        - humicacid_ZVg9hlC.jpeg
+        - humicacid.jpeg
+        - feedandweed.jpeg
+        - diatomaceous.jpeg
+        - cottonseeds.jpeg
+        - blackgramseeds.jpeg
+        - npk_iofgJmT.jpeg
+        - naturalstart_CTqSyF3.jpeg
+- recommendations/migrations/
+  - 0001_initial.py
+  - 0002_testimonial.py
+  - 0003_agriculturist_photo.py
+  - 0004_crop.py
+  - 0005_remove_crop_season_remove_crop_soil_type_and_more.py
+  - 0006_delete_crop.py
+- shop/migrations/
+  - 0001_initial.py
+  - 0002_order_status.py
+- accounts/migrations/
+  - __init__.py
+- many __pycache__ and image files (omitted for brevity)
+
+(Full file list also exists in repository; open FOLDER_TREE.txt at repository root to view.)

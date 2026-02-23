@@ -1,0 +1,99 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Purchase | FertiGuide{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+  <!-- 🛍 Header -->
+  <div class="text-center mb-5">
+    <h1 class="fw-bold text-success">🛒 Happy Shopping with FertiGuide</h1>
+    <p class="text-muted">Buy high-quality Seeds, Fertilizers, and Pesticides with ease!</p>
+  </div>
+
+  <!-- 🔍 Search Bar -->
+  <div class="row mb-5">
+    <div class="col-md-6 mx-auto">
+      <input type="text" id="searchBar" class="form-control shadow-sm"
+             placeholder="Search for seeds, fertilizers, or pesticides...">
+    </div>
+  </div>
+
+  <!-- 🧺 Product Grid -->
+  <div class="row g-4" id="productGrid">
+    
+    {% comment %} --- Seeds --- {% endcomment %}
+    <div class="col-md-3 col-sm-6 product" data-name="Cotton Seeds" data-category="Seeds">
+      <div class="card h-100 border-0 shadow-sm rounded-4">
+        <img src="{% static 'images/shop/seeds/cottonseeds.jpeg' %}" 
+             class="card-img-top" alt="Cotton Seeds" style="height:200px;object-fit:cover;">
+        <div class="card-body text-center">
+          <h5 class="fw-semibold">Cotton Seeds</h5>
+          <p class="text-success fw-bold">₹250</p>
+          <a href="{% url 'shop:buy_now' 1 %}" class="btn btn-success w-100 rounded-pill">Buy Now</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-md-3 col-sm-6 product" data-name="Spinach Seeds" data-category="Seeds">
+      <div class="card h-100 border-0 shadow-sm rounded-4">
+        <img src="{% static 'images/shop/seeds/spinachseeds.jpeg' %}" 
+             class="card-img-top" alt="Spinach Seeds" style="height:200px;object-fit:cover;">
+        <div class="card-body text-center">
+          <h5 class="fw-semibold">Spinach Seeds</h5>
+          <p class="text-success fw-bold">₹180</p>
+          <a href="{% url 'shop:buy_now' 2 %}" class="btn btn-success w-100 rounded-pill">Buy Now</a>
+        </div>
+      </div>
+    </div>
+
+    {% comment %} --- Pesticides --- {% endcomment %}
+    <div class="col-md-3 col-sm-6 product" data-name="Miticide" data-category="Pesticides">
+      <div class="card h-100 border-0 shadow-sm rounded-4">
+        <img src="{% static 'images/shop/pesticides/miticide.jpeg' %}" 
+             class="card-img-top" alt="Miticide" style="height:200px;object-fit:cover;">
+        <div class="card-body text-center">
+          <h5 class="fw-semibold">Miticide</h5>
+          <p class="text-success fw-bold">₹320</p>
+          <a href="{% url 'shop:buy_now' 3 %}" class="btn btn-success w-100 rounded-pill">Buy Now</a>
+        </div>
+      </div>
+    </div>
+
+    {% comment %} --- Fertilizers --- {% endcomment %}
+    <div class="col-md-3 col-sm-6 product" data-name="NPK Fertilizer" data-category="Fertilizers">
+      <div class="card h-100 border-0 shadow-sm rounded-4">
+        <img src="{% static 'images/shop/fertilizers/npk.jpeg' %}" 
+             class="card-img-top" alt="NPK Fertilizer" style="height:200px;object-fit:cover;">
+        <div class="card-body text-center">
+          <h5 class="fw-semibold">NPK Fertilizer</h5>
+          <p class="text-success fw-bold">₹420</p>
+          <a href="{% url 'shop:buy_now' 4 %}" class="btn btn-success w-100 rounded-pill">Buy Now</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- 🔍 Live Search -->
+<script>
+document.getElementById("searchBar").addEventListener("keyup", function () {
+  const filter = this.value.toLowerCase();
+  document.querySelectorAll(".product").forEach(product => {
+    const name = product.dataset.name.toLowerCase();
+    const category = product.dataset.category.toLowerCase();
+    product.style.display = (name.includes(filter) || category.includes(filter)) ? "" : "none";
+  });
+});
+</script>
+
+<style>
+.card {
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+.card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+}
+</style>
+{% endblock %}

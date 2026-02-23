@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block title %}Login — FertiGuide{% endblock %}
+{% block body_class %}login-bg{% endblock %}
+
+{% block content %}
+<!-- Full height container with z-index to sit above overlay -->
+<div class="row justify-content-center vh-100 align-items-center" style="position: relative; z-index: 1;">
+  <div class="col-md-6 col-lg-5">
+    <div class="card card-hero p-4">
+      <h4 class="mb-3 text-center">Login</h4>
+      <form method="post">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <div class="d-grid mt-3">
+          <button type="submit" class="btn btn-primary">Login</button>
+        </div>
+      </form>
+      <hr>
+      <div class="text-center">
+        <small>Don't have an account? <a href="{% url 'signup' %}">Sign up</a></small>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,37 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="container py-5 text-center">
+  <div class="card shadow-lg p-4 mx-auto" style="max-width: 500px;">
+    <h3 class="text-success mb-3">✅ Request Sent Successfully!</h3>
+    <p>Your purchase request has been sent to the admin for approval.</p>
+    <hr>
+    <p><strong>Order ID:</strong> {{ order.id }}</p>
+    <p><strong>Product:</strong> {{ order.items.first.product.name }}</p>
+    <p><strong>Status:</strong>
+      {% if order.status == 'approved' %}
+        <span class="badge bg-success">Approved</span>
+      {% elif order.status == 'rejected' %}
+        <span class="badge bg-danger">Rejected</span>
+      {% else %}
+        <span class="badge bg-warning text-dark">Pending</span>
+      {% endif %}
+    </p>
+
+    {% if order.status == 'approved' %}
+      <form method="POST" action="{% url 'shop:payment' %}">
+        {% csrf_token %}
+        <input type="hidden" name="order_id" value="{{ order.id }}">
+        <button type="submit" class="btn btn-primary w-100 mt-3">
+          💳 Pay ₹{{ order.total_amount }}
+        </button>
+      </form>
+    {% elif order.status == 'pending' %}
+      <p class="text-muted mt-2">Waiting for admin approval...</p>
+    {% elif order.status == 'rejected' %}
+      <p class="text-danger mt-2">Sorry, your request was rejected.</p>
+    {% endif %}
+
+    <a href="{% url 'shop:shop_home' %}" class="btn btn-success mt-3">Back to Shop</a>
+  </div>
+</div>
+{% endblock %}

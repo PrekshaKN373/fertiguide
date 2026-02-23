@@ -1,0 +1,57 @@
+{% extends "base.html" %}
+{% block title %}Live Vegetable Market Prices{% endblock %}
+
+{% block content %}
+
+<div class="container mt-5">
+
+    <div class="card shadow-lg p-4 rounded-4">
+
+        <h2 class="text-center text-success fw-bold mb-4">
+            🥕 Live Vegetable Market Prices (Mandi Rates)
+        </h2>
+
+        {% if prices %}
+
+        <div class="table-responsive">
+            <table class="table table-bordered table-striped text-center">
+                <thead class="table-success">
+                    <tr>
+                        <th>Commodity</th>
+                        <th>Market</th>
+                        <th>State</th>
+                        <th>Min Price (₹)</th>
+                        <th>Max Price (₹)</th>
+                        <th>Modal Price (₹)</th>
+                        <th>Date</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for item in prices %}
+                    <tr>
+                        <td>{{ item.commodity }}</td>
+                        <td>{{ item.market }}</td>
+                        <td>{{ item.state }}</td>
+                        <td>{{ item.min_price }}</td>
+                        <td>{{ item.max_price }}</td>
+                        <td class="fw-bold text-primary">{{ item.modal_price }}</td>
+                        <td>{{ item.arrival_date }}</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+
+        {% else %}
+
+        <div class="alert alert-warning text-center">
+            No vegetable price data available at the moment.
+        </div>
+
+        {% endif %}
+
+    </div>
+
+</div>
+
+{% endblock %}

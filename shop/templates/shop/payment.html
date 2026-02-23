@@ -1,0 +1,39 @@
+{% extends 'base.html' %}
+{% block title %}Payment - {{ product.name }}{% endblock %}
+
+{% block content %}
+<div class="container py-4">
+  <h3 class="text-center text-success mb-3">🧾  make Payment — {{ product.name }}</h3>
+  <p class="text-center">Price: ₹{{ product.price }}</p>
+
+  <form method="POST" class="mx-auto" style="max-width: 500px;">
+    {% csrf_token %}
+    <div class="mb-3">
+      <label class="form-label">Full Name</label>
+      <input type="text" name="full_name" class="form-control" required>
+    </div>
+    <div class="mb-3">
+      <label class="form-label">Email</label>
+      <input type="email" name="email" class="form-control" required>
+    </div>
+    <div class="mb-3">
+      <label class="form-label">Phone</label>
+      <input type="text" name="phone" class="form-control" required>
+    </div>
+    <div class="mb-3">
+      <label class="form-label">Address</label>
+      <textarea name="address" class="form-control" rows="3" required></textarea>
+    </div>
+    <button type="submit" class="btn btn-success w-100">Confirm Purchase</button>
+  </form>
+</div>
+{% endblock %}
+{% if order %}
+  <div class="text-center mt-3">
+    <p>Amount to Pay: ₹{{ order.total_amount }}</p>
+    <form method="POST">
+      {% csrf_token %}
+      <button type="submit" class="btn btn-success w-100">💳 Pay Now</button>
+    </form>
+  </div>
+{% endif %}

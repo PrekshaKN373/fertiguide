@@ -1,0 +1,61 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Weather — FertiGuide{% endblock %}
+
+{% block content %}
+<div class="container mt-5">
+  <h2 class="text-success text-center fw-bold mb-4">🌤️ Check Weather</h2>
+
+  <!-- City input form -->
+  <form method="GET" action="{% url 'weather' %}" class="row justify-content-center mb-4">
+    <div class="col-md-6 input-group">
+      <input type="text" name="city" class="form-control" placeholder="Enter city" value="{{ request.GET.city }}" required>
+      <button type="submit" class="btn btn-success">Get Weather</button>
+    </div>
+  </form>
+
+  <!-- Error alert -->
+  {% if error %}
+    <div class="alert alert-danger text-center">{{ error }}</div>
+  {% endif %}
+
+  <!-- Weather card -->
+  {% if weather %}
+    <div class="row justify-content-center">
+      <div class="col-md-6">
+        <div class="card shadow-lg rounded-4 text-center p-4 bg-light">
+          <!-- City & Icon -->
+          <h3 class="fw-bold">{{ weather.city }}</h3>
+          <img src="http://openweathermap.org/img/wn/{{ weather.icon }}@4x.png" alt="{{ weather.description }}">
+          <p class="lead mt-2 text-capitalize">{{ weather.description }}</p>
+
+          <!-- Temperature -->
+          <h1 class="display-4">{{ weather.temperature }}°C</h1>
+
+          <!-- Humidity & Wind -->
+          <div class="row mt-4 text-center">
+            <div class="col-6 mb-2">
+              <i class="bi bi-droplet-fill text-primary" style="font-size: 1.2rem;"></i>
+              <p>Humidity: {{ weather.humidity }}%</p>
+            </div>
+            <div class="col-6 mb-2">
+              <i class="bi bi-wind text-secondary" style="font-size: 1.2rem;"></i>
+              <p>Wind: {{ weather.wind_speed }} m/s</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  {% endif %}
+</div>
+
+<!-- Optional styling -->
+<style>
+  .card img {
+    width: 150px;
+    height: 150px;
+    margin-bottom: 0.5rem;
+  }
+</style>
+{% endblock %}

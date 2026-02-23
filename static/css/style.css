@@ -1,0 +1,300 @@
+/* Login page background */
+.login-bg {
+    background: url('../images/login.jpeg') no-repeat center center fixed;
+    background-size: cover;
+}
+
+/* Signup page background */
+.signup-bg {
+    background: url('../images/sign_up.jpeg') no-repeat center center fixed;
+    background-size: cover;
+}
+
+/* Card overlay to make form readable */
+.card, .card-hero {
+    background-color: rgba(255, 255, 255, 0.9);
+}
+
+.hero-section {
+    position: relative;
+    width: 100%;
+    height: 60vh;
+    overflow: hidden;
+    border-radius: 15px;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.3);
+    margin-top: 30px;
+}
+
+.slideshow-container {
+    position: relative;
+    width: 100%;
+    height: 100%;
+}
+
+.slide {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    opacity: 0;
+    transition: opacity 1s ease-in-out;
+}
+
+.slide.active {
+    opacity: 1;
+}
+
+.hero-text {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    text-align: center;
+    color: #fff;
+    background: rgba(0, 0, 0, 0.45);
+    padding: 30px 50px;
+    border-radius: 15px;
+}
+
+.hero-text h1 {
+    font-size: 2.5rem;
+    font-weight: 700;
+}
+
+.hero-text p {
+    font-size: 1.2rem;
+    margin-bottom: 15px;
+}
+
+/* About Section */
+.about-section {
+    background-color: #f9f9f9;
+    border-radius: 12px;
+    padding: 40px;
+    box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+}
+.about-section h2 {
+    font-weight: 700;
+}
+ 
+.see-more-details h2 {
+  font-weight: 700;
+  margin-bottom: 20px;
+}
+
+.detail-option {
+  margin: 0 30px;     /* horizontal space between options */
+  text-align: center;
+  transition: transform 0.3s;
+}
+
+.detail-option:hover {
+  transform: scale(1.05);
+}
+
+.option-img {
+  width: 200px;       /* larger size */
+  height: 200px;      /* larger size */
+  object-fit: cover;
+  border-radius: 8px;
+  transition: transform 0.3s;
+}
+
+.detail-option:hover .option-img {
+  transform: scale(1.1); /* slightly enlarge on hover for effect */
+}   
+
+
+.card-body h4 {
+  color: #2E7D32; /* green title */
+  font-weight: 700;
+}
+
+.card-body h5 {
+  color: #1565C0; /* blue subtitle */
+  margin-top: 10px;
+}
+
+.card-body p, .card-body li {
+  font-size: 0.95rem;
+}
+
+.card-body ul {
+  padding-left: 1.2rem;
+}  
+
+.card-body h4 {
+  color: #FF8F00; /* orange title for season */
+  font-weight: 700;
+}
+
+.card-body h5 {
+  color: #1976D2; /* blue subtitles */
+  margin-top: 10px;
+}
+
+.card-body p, .card-body li {
+  font-size: 0.95rem;
+}
+
+.card-body ul {
+  padding-left: 1.2rem;
+}
+
+
+/* Navbar Styles */
+.navbar {
+    background-color: #2E7D32 !important; /* solid green */
+}
+
+.navbar .nav-link {
+    color: #ffffff !important;
+    font-weight: 500;
+}
+
+.navbar .nav-link:hover {
+    color: #C8E6C9 !important; /* lighter green on hover */
+}
+
+.navbar .navbar-brand {
+    color: #ffffff !important;
+    font-weight: 700;
+}
+
+.navbar .navbar-toggler-icon {
+    filter: invert(1); /* white hamburger icon */
+}
+
+/* Hero slideshow */
+.slide {
+    display: none;
+    width: 100%;
+    max-height: 500px;
+    object-fit: cover;
+    border-radius: 12px;
+}
+
+.slide.active {
+    display: block;
+}
+
+/* See More Details Section */
+.see-more-details h2 {
+    font-weight: 700;
+    margin-bottom: 20px;
+}
+
+.detail-option {
+    margin: 0 40px;
+    text-align: center;
+    transition: transform 0.3s;
+}
+
+.detail-option:hover {
+    transform: scale(1.05);
+}
+
+.option-img {
+    width: 200px;
+    height: 200px;
+    object-fit: cover;
+    border-radius: 8px;
+    transition: transform 0.3s;
+}
+
+.detail-option:hover .option-img {
+    transform: scale(1.1);
+}
+
+/* Cards for Season-wise and Soil Type */
+.card-body h4 {
+    font-weight: 700;
+    margin-bottom: 10px;
+}
+
+.card-body h5 {
+    margin-top: 10px;
+}
+
+.card-body p, .card-body li {
+    font-size: 0.95rem;
+}
+
+.card-body ul {
+    padding-left: 1.2rem;
+}
+
+
+
+.detail-option {
+    cursor: pointer;
+    transition: transform 0.3s;
+}
+
+.detail-option:hover {
+    transform: scale(1.05);
+}
+
+.option-img {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+    border-radius: 8px;
+    transition: transform 0.3s;
+}
+
+.detail-option:hover .option-img {
+    transform: scale(1.05);
+}
+
+#chat-box p {
+    margin: 5px 0;
+}
+#chat-box p strong {
+    color: #2E7D32;
+}
+
+.testimonials .card {
+  border-radius: 16px;
+  background: #fff;
+}
+
+.carousel-fade .carousel-item {
+  transition: opacity 1s ease-in-out;
+}
+
+.carousel-control-prev-icon,
+.carousel-control-next-icon {
+  filter: invert(1);
+}
+
+
+
+
+/* === Crop Guide - Circular Layout === */
+.crop-circle {
+    width: 120px;
+    height: 120px;
+    margin: 0 auto;
+    border-radius: 50%;
+    overflow: hidden;
+    border: 3px solid #2E7D32;
+    transition: transform 0.3s ease-in-out;
+    cursor: pointer;
+}
+
+.crop-circle img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.crop-circle:hover {
+    transform: scale(1.08);
+}
+
+.crop-name {
+    font-weight: 600;
+    color: #2E7D32;
+    font-size: 1rem;
+}
